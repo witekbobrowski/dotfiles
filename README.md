@@ -41,8 +41,13 @@ It overwrites whatever config you already have, so this is really meant for my o
 ├── defaults        # macOS `defaults write` scripts
 ├── symlink         # dotfiles and the script that links them into $HOME
 ├── apps            # Homebrew, Cask, Mac App Store, gem and yarn manifests
-└── agents          # Claude Code and Codex config, linked into ~/.claude and ~/.codex
+├── agents          # Claude Code and Codex config, linked into ~/.claude and ~/.codex
+└── docs            # notes on setups that need more than a config file
 ```
+
+## Extras
+
+- [Using a 2014 5K iMac as a display for the MacBook Air](docs/imac-display.md)
 
 ## Credits
 

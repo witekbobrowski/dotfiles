@@ -65,6 +65,25 @@ alias ffusb='sudo killall -STOP -c usbd' # Fix fucking usb charging by killing t
 alias pdd='rm -rf ~/Library/Developer/Xcode/DerivedData/*' # Purge DerivedData
 alias gmc= "find . -name '*.orig' -delete" # Clean after git merge
 
+# Use the old 5K iMac as a display, see docs/imac-display.md in this repo
+# TargetBridge only reads RAW and MPVP at launch, so a running copy has to quit first
+function imac-display() {
+    if pgrep -xq TargetBridge; then
+        osascript -e 'quit app "TargetBridge"'
+        local i
+        for i in {1..20}; do
+            pgrep -xq TargetBridge || break
+            sleep 0.5
+        done
+        if pgrep -xq TargetBridge; then
+            echo "TargetBridge is still running, quit it and try again" >&2
+            return 1
+        fi
+    fi
+    open --env RAW=1 --env MPVP=2 -a TargetBridge --args \
+        --connect --receiver "${1:-auto}" --mode extended --preset 5k60 --path thunderbolt
+}
+
 # lc on cd
 function chpwd() {
     emulate -L zsh
