@@ -172,6 +172,10 @@ nnoremap <silent><Leader>z :let &foldlevel = &foldlevel==0 ? &foldnestmax : 0<CR
 "
 " Path to python
 let g:python3_host_prog = '/opt/homebrew/bin/python3'
+" Intel Macs have Homebrew in /usr/local
+if !executable(g:python3_host_prog) && executable('/usr/local/bin/python3')
+  let g:python3_host_prog = '/usr/local/bin/python3'
+endif
 " Use deoplete.
 let g:deoplete#enable_at_startup = 1
 

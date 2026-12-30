@@ -102,7 +102,13 @@ fpath=("$HOMEBREW_PREFIX/share/zsh/site-functions" $fpath)
 clear && cowsay sup fam | lolcat
 
 # Set Spaceship ZSH as a prompt (installed via Homebrew, see apps/Brewfile)
-[ -f /opt/homebrew/opt/spaceship/spaceship.zsh ] && source /opt/homebrew/opt/spaceship/spaceship.zsh
+if [ -f /opt/homebrew/opt/spaceship/spaceship.zsh ]; then
+    source /opt/homebrew/opt/spaceship/spaceship.zsh
+elif [ -f /usr/local/lib/node_modules/spaceship-prompt/spaceship.zsh ]; then
+    # Intel iMac, installed via npm
+    autoload -U promptinit; promptinit
+    prompt spaceship
+fi
 
 # pnpm
 export PNPM_HOME="/Users/witekbobrowski/Library/pnpm"
