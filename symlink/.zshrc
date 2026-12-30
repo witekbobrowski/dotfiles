@@ -68,6 +68,11 @@ alias gmc= "find . -name '*.orig' -delete" # Clean after git merge
 # Use the old 5K iMac as a display, see docs/imac-display.md in this repo
 # TargetBridge only reads RAW and MPVP at launch, so a running copy has to quit first
 function imac-display() {
+    # With L4S on, TCP over the Thunderbolt Bridge has long slow spells. Resets on restart.
+    if [[ "$(sysctl -n net.inet.tcp.l4s 2>/dev/null)" == 1 ]]; then
+        echo "Turning off L4S until the next restart, this needs your password"
+        sudo sysctl net.inet.tcp.l4s=0 || echo "L4S is still on, expect the picture to stutter" >&2
+    fi
     if pgrep -xq TargetBridge; then
         osascript -e 'quit app "TargetBridge"'
         local i
