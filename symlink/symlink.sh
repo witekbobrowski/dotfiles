@@ -12,24 +12,24 @@ info "Creating symbolic links for configuration files."
 
 ZSH=".zshrc"
 log "$emoji Linking $ZSH"
-ln -f "$DIR/$ZSH" "$HOME/$ZSH"
+ln -sf "$DIR/$ZSH" "$HOME/$ZSH"
 
 TMUX=".tmux.conf"
 log "$emoji Linking $TMUX"
-ln -f "$DIR/$TMUX" "$HOME/$TMUX"
+ln -sf "$DIR/$TMUX" "$HOME/$TMUX"
 
 NVIM="init.vim"
 log "$emoji Linking $NVIM"
 mkdir -p "$HOME/.config/nvim"
-ln -f "$DIR/$NVIM" "$HOME/.config/nvim/$NVIM"
+ln -sf "$DIR/$NVIM" "$HOME/.config/nvim/$NVIM"
 
 GIT=".gitconfig"
 log "$emoji Linking $GIT"
-ln -f "$DIR/$GIT" "$HOME/$GIT"
+ln -sf "$DIR/$GIT" "$HOME/$GIT"
 
 PHOENIX=".phoenix.js"
 log "$emoji Linking $PHOENIX"
-ln -f "$DIR/$PHOENIX" "$HOME/$PHOENIX"
+ln -sf "$DIR/$PHOENIX" "$HOME/$PHOENIX"
 
 SKILLS_REPO="$( cd "$DIR/../../skills" 2>/dev/null && pwd )"
 if [ -z "$SKILLS_REPO" ] || [ ! -d "$SKILLS_REPO/skills" ]; then
