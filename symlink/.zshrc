@@ -66,15 +66,23 @@ alias pdd='rm -rf ~/Library/Developer/Xcode/DerivedData/*' # Purge DerivedData
 alias gmc= "find . -name '*.orig' -delete" # Clean after git merge
 
 # Use the old 5K iMac as a display, see docs/imac-display.md in this repo
-# TargetBridge only reads RAW and MPVP at launch, so a running copy has to quit first
+# Opens TargetBridge Next, and quits it and the regular TargetBridge first: only one may run
 function imac-display() {
+    local app="$HOME/Applications/TargetBridge Next.app" id
+    if [[ ! -d "$app" ]]; then
+        echo "$app is missing, see docs/imac-display.md" >&2
+        return 1
+    fi
     # With L4S on, TCP over the Thunderbolt Bridge has long slow spells. Resets on restart.
     if [[ "$(sysctl -n net.inet.tcp.l4s 2>/dev/null)" == 1 ]]; then
         echo "Turning off L4S until the next restart, this needs your password"
         sudo sysctl net.inet.tcp.l4s=0 || echo "L4S is still on, expect the picture to stutter" >&2
     fi
     if pgrep -xq TargetBridge; then
-        osascript -e 'quit app "TargetBridge"'
+        # Both apps run as a process called TargetBridge
+        for id in com.targetbridge.sender com.targetbridge.sender.next; do
+            osascript -e "if application id \"$id\" is running then tell application id \"$id\" to quit"
+        done
         local i
         for i in {1..20}; do
             pgrep -xq TargetBridge || break
@@ -85,8 +93,8 @@ function imac-display() {
             return 1
         fi
     fi
-    open --env RAW=1 --env MPVP=2 -a TargetBridge --args \
-        --connect --receiver "${1:-auto}" --mode extended --preset 5k60 --path thunderbolt
+    open "$app" --args \
+        --connect --receiver "${1:-auto}" --mode extended --preset 5k60bc7 --path thunderbolt
 }
 
 # lc on cd
